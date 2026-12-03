@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BRAND_ASSETS } from "@/lib/site";
+import { BUSINESS_ADDRESS, BRAND_ASSETS } from "@/lib/site";
 
 export function Footer() {
   return (
@@ -20,6 +20,9 @@ export function Footer() {
             <span className="text-foreground">syd</span>
             <span className="text-accent">Hustle</span>. All rights reserved.
           </p>
+          <address className="max-w-lg text-center text-sm not-italic leading-6 text-muted-foreground sm:text-left">
+            Business address: {BUSINESS_ADDRESS}
+          </address>
         </div>
         <div className="flex gap-6 text-sm text-muted-foreground">
           <Link

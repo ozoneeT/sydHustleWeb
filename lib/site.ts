@@ -19,6 +19,8 @@ export const APP_STORE_URL = "https://apps.apple.com/ng/app/id6799896230";
 export const PLAY_STORE_URL =
   "https://play.google.com/store/apps/details?id=com.sydhustle.app";
 export const SUPPORT_EMAIL = "support@sydhustle.com";
+export const BUSINESS_ADDRESS =
+  "2, Anuoluwa Community, Agunbelewo Street, Osogbo, Osun State, Nigeria";
 
 /** Brand assets — crawlable public URLs for Google Image / Knowledge Graph */
 export const BRAND_ASSETS = {

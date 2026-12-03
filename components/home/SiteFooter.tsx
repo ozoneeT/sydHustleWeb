@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BRAND_ASSETS, SUPPORT_EMAIL } from "@/lib/site";
+import { BUSINESS_ADDRESS, BRAND_ASSETS, SUPPORT_EMAIL } from "@/lib/site";
 
 /**
  * The footer.
@@ -14,12 +14,17 @@ export function SiteFooter() {
       <div className="mx-auto max-w-[72rem]">
         <div className="flex flex-col gap-6 border-b border-white/10 pb-10 md:flex-row md:items-end md:justify-between">
           <p className="t-h3 text-white">Contact us</p>
-          <a
-            href={`mailto:${SUPPORT_EMAIL}`}
-            className="t-h4 text-[color:var(--accent-bright)] underline decoration-[color:var(--accent)]/40 underline-offset-[0.35em] transition-colors hover:text-[color:var(--accent-tint)]"
-          >
-            {SUPPORT_EMAIL}
-          </a>
+          <div className="flex flex-col gap-3 md:items-end">
+            <a
+              href={`mailto:${SUPPORT_EMAIL}`}
+              className="t-h4 text-[color:var(--accent-bright)] underline decoration-[color:var(--accent)]/40 underline-offset-[0.35em] transition-colors hover:text-[color:var(--accent-tint)]"
+            >
+              {SUPPORT_EMAIL}
+            </a>
+            <address className="max-w-xl text-sm not-italic leading-6 text-[color:var(--muted-foreground)] md:text-right">
+              Business address: {BUSINESS_ADDRESS}
+            </address>
+          </div>
         </div>
 
         <div className="mt-8 flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
