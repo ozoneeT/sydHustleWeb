@@ -97,16 +97,36 @@ export type PlatformSettings = {
 
 export async function getPlatformSettings(): Promise<PlatformSettings> {
   const supabase = createServerSupabaseClient();
-  const { data, error } = await supabase
+  let { data, error } = await supabase
     .from("platform_settings")
     .select(
       "withdrawal_cut_percent, withdrawal_fee_flat, withdrawal_fee_cap, deposit_fee_percent, deposit_fee_flat, deposit_fee_cap, escrow_cut_percent, escrow_cut_applies_to, sms_weekly_price, sms_monthly_price, sms_weekly_cap, sms_monthly_cap, stamp_duty_amount, stamp_duty_threshold, apple_commission_percent, google_commission_percent, funding_provider, payout_provider, nin_provider, bvn_provider, email_provider, sms_provider, updated_at"
     )
     .eq("id", 1)
     .single();
+  // The console and database deploy separately. During a rollout, the web
+  // bundle can ask for these new columns before the Supabase migration has
+  // run; retry the established settings shape so every console page stays
+  // usable until the schema catches up. The new controls default safely to
+  // the providers already in production.
+  let notificationProvidersAvailable = true;
+  if (error) {
+    const legacy = await supabase
+      .from("platform_settings")
+      .select(
+        "withdrawal_cut_percent, withdrawal_fee_flat, withdrawal_fee_cap, deposit_fee_percent, deposit_fee_flat, deposit_fee_cap, escrow_cut_percent, escrow_cut_applies_to, sms_weekly_price, sms_monthly_price, sms_weekly_cap, sms_monthly_cap, stamp_duty_amount, stamp_duty_threshold, apple_commission_percent, google_commission_percent, funding_provider, payout_provider, nin_provider, bvn_provider, updated_at"
+      )
+      .eq("id", 1)
+      .single();
+    data = legacy.data as typeof data;
+    error = legacy.error;
+    notificationProvidersAvailable = false;
+  }
   if (error) throw new Error(error.message);
   return {
     ...data,
+    email_provider: notificationProvidersAvailable ? data.email_provider : "resend",
+    sms_provider: notificationProvidersAvailable ? data.sms_provider : "twilio",
     withdrawal_cut_percent: Number(data.withdrawal_cut_percent),
     withdrawal_fee_flat: Number(data.withdrawal_fee_flat ?? 0),
     withdrawal_fee_cap:
